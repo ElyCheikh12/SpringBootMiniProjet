@@ -4,19 +4,37 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useNavigate } from 'react-router-dom';
+import axios from 'axios';
 
 const Login = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const navigate = useNavigate();
 
-  const handleLogin = (e: React.FormEvent) => {
+  const handleLogin =async (e: React.FormEvent) => {
     e.preventDefault();
-    // For demo purposes, using admin@kahiama.com/admin123
-    if (email === 'admin@kahiama.com' && password === 'admin123') {
+
+    try {
+      const a={
+        username: "Ely Cheikh",
+        password: "123456"
+      }
+const data = await axios.post("http://localhost:8083/auth/login",{
+  username: "Ely Cheikh",
+  password: "123456"
+})
+      console.log(data)
+      localStorage.setItem('token', data.data);
       localStorage.setItem('isAuthenticated', 'true');
-      navigate('/dashboard');
+      navigate('/dashboard')
+    }catch (err) {
+console.log(err)
     }
+    // For demo purposes, using admin@kahiama.com/admin123
+    // if (email === 'admin@kahiama.com' && password === 'admin123') {
+    //   localStorage.setItem('isAuthenticated', 'true');
+    //   navigate('/dashboard');
+    // }
   };
 
   return (

@@ -45,7 +45,11 @@ export function AddRoomForm() {
 
     try {
       // Envoi de la requête POST vers l'API
-      await axios.post("http://127.0.0.1:8083/api/ajouterChambre", newRoom);
+      await axios.post("http://127.0.0.1:8083/api/ajouterChambre", newRoom) , {
+        headers: {
+          Authorization: `Bearer ${localStorage.getItem('token')}`
+        }
+      };
       toast.success("Chambre ajoutée avec succès");
       setOpen(false); // Fermer le formulaire après l'ajout
       form.reset(); // Réinitialiser les valeurs du formulaire

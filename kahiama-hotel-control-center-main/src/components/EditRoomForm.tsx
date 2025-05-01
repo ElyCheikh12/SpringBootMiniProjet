@@ -55,7 +55,11 @@ export function EditRoomForm({ room, onUpdate }: EditRoomFormProps) {
 
   const handleUpdateRoom = async (id: number, updatedRoom: Partial<Room>) => {
     try {
-      await axios.put(`http://127.0.0.1:8083/api/modifierChambres/${id}`, updatedRoom);
+      await axios.put(`http://127.0.0.1:8083/api/modifierChambres/${id}`, updatedRoom , {
+        headers: {
+          Authorization: `Bearer ${localStorage.getItem('token')}`
+        }
+      });
       toast.success("Chambre mise à jour avec succès");
       setOpen(false);
       onUpdate();

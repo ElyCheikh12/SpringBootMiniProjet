@@ -2,6 +2,7 @@ package com.hotel.reservation.Service;
 
 import java.util.List;
 
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 
 import com.hotel.reservation.Model.Chambre;
@@ -13,7 +14,6 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class ChambreService {
     private final ChambreRepository chambreRepository;
-    
     public List<Chambre> getAllChambres() {
         return chambreRepository.findAll();
     }
@@ -24,6 +24,7 @@ public class ChambreService {
     }
     
     public Chambre createChambre(Chambre chambre) {
+        chambre.setDisponible(true);
         return chambreRepository.save(chambre);
     }
     

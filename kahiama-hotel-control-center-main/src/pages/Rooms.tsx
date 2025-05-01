@@ -26,7 +26,12 @@ const Rooms = () => {
 
   const fetchRooms = async () => {
     try {
-      const response = await axios.get("http://127.0.0.1:8083/api/chambres");
+      const response = await axios.get("http://localhost:8083/api/chambres" , {
+        headers: {
+           Authorization: `Bearer ${localStorage.getItem('token')}`
+        }
+      });
+
       setRooms(response.data);
     } catch (error) {
       console.error("Erreur lors de la récupération des chambres", error);

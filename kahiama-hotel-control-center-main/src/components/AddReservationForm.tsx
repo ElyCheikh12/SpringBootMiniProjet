@@ -45,6 +45,9 @@ export function AddReservationForm() {
         dateDepart: new Date(values.dateDepart)
       }, {
         headers: {
+       
+            Authorization: `Bearer ${localStorage.getItem('token')}`,
+          
           'Content-Type': 'application/json'
         }
       });

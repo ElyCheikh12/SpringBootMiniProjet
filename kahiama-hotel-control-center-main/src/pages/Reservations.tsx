@@ -38,7 +38,11 @@ const Reservations = () => {
   const fetchReservations = async () => {
     try {
       setLoading(true);
-      const response = await axios.get("http://127.0.0.1:8083/api/en-cours");
+      const response = await axios.get("http://127.0.0.1:8083/api/en-cours" , {
+        headers: {
+          Authorization: `Bearer ${localStorage.getItem('token')}`
+        }
+      });
       setReservations(response.data);
     } catch (error) {
       console.error("Error fetching reservations", error);
@@ -54,8 +58,12 @@ const Reservations = () => {
       // Ici vous pouvez ajouter la logique pour valider ou traiter la réservation
       // Par exemple, vérifier la disponibilité de la chambre
       const response = await axios.post(
-        "http://127.0.0.1:8083/api/reservations/validate",
-        reservationData
+        "http://127.0.0.1:8083/api/reservations/validate ",
+        reservationData , {
+          headers: {
+            Authorization: `Bearer ${localStorage.getItem('token')}`
+          }
+        }
       );
       
       // Retourne les données validées/traitées
@@ -69,7 +77,11 @@ const Reservations = () => {
 
   const handleDelete = async (id: number) => {
     try {
-      await axios.delete(`http://127.0.0.1:8083/api/reservations/${id}`);
+      await axios.delete(`http://127.0.0.1:8083/api/reservations/${id}` , {
+        headers: {
+          Authorization: `Bearer ${localStorage.getItem('token')}`
+        }
+      });
       await fetchReservations();
       toast.success("Reservation deleted successfully");
     } catch (error) {
@@ -85,7 +97,11 @@ const Reservations = () => {
       
       await axios.put(
         `http://127.0.0.1:8083/api/reservations/${id}`,
-        validatedReservation
+        validatedReservation , {
+          headers: {
+            Authorization: `Bearer ${localStorage.getItem('token')}`
+          }
+        }
       );
       await fetchReservations();
       toast.success("Reservation updated successfully");

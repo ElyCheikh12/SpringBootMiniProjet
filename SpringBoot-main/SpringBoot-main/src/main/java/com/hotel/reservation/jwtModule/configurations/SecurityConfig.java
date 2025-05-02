@@ -31,7 +31,7 @@ public class SecurityConfig {
                         .requestMatchers("/auth/**").permitAll()
                         .requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
                         .requestMatchers("/api/**" ).permitAll()
-                        //.requestMatchers("/auth/**", "/students/**", "/products/**").permitAll()  // 👈 public routes  
+                        // .requestMatchers("/auth/**", "/students/**", "/products/**").permitAll()  // 👈 public routes  
                         .anyRequest().authenticated()
                         
                 )

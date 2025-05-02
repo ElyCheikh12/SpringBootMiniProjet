@@ -3,7 +3,7 @@ import Layout from "@/components/Layout";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import axios from "axios";
-
+import RevenuePredictor from "@/components/RevenuePredictor";
 const Dashboard = () => {
   const [reservations, setReservations] = useState(null);
   const [loading, setLoading] = useState(false);
@@ -74,6 +74,9 @@ const Dashboard = () => {
             </p>
           </CardContent>
         </Card>
+      </div>
+      <div className="grid grid-cols-1 gap-6">
+        <RevenuePredictor />
       </div>
     </Layout>
   );

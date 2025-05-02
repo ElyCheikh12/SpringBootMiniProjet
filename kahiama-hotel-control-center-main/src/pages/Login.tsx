@@ -1,9 +1,12 @@
 
-import { useState } from 'react';
+// import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { useNavigate } from 'react-router-dom';
+// import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
+import { toast } from "sonner";
 import axios from 'axios';
 
 const Login = () => {
@@ -16,12 +19,12 @@ const Login = () => {
 
     try {
       const a={
-        username: "Ely Cheikh",
-        password: "123456"
+        username: "testuser1",
+        password: "testpass1"
       }
 const data = await axios.post("http://localhost:8083/auth/login",{
-  username: "Ely Cheikh",
-  password: "123456"
+  username: "testuser1",
+  password: "testpass1"
 })
       console.log(data)
       localStorage.setItem('token', data.data);
@@ -68,6 +71,12 @@ console.log(err)
             <Button type="submit" className="w-full bg-[#1a365d] hover:bg-[#2a4a7d]">
               Login
             </Button>
+            <div className="text-center text-sm mt-4">
+              Don't have an account?{" "}
+              <Link to="/signup" className="text-[#1a365d] hover:underline">
+                Sign up
+              </Link>
+            </div>
           </form>
         </CardContent>
       </Card>
